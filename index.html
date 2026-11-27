@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Hard Questions: Compound Quantifiers — Mathematics for Natural Sciences</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --correct-bg: #dcfce7;
+            --correct-border: #22c55e;
+            --correct-text: #14532d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #ef4444;
+            --wrong-text: #7f1d1d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 940px;
+            margin: 0 auto;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--card);
+            padding: 16px 22px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h1 {
+            margin: 0 0 4px 0;
+            font-size: 1.3rem;
+            color: var(--text);
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .score-pill {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: #eff6ff;
+        }
+
+        .filter-bar {
+            background: var(--card);
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-bar select {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text);
+            background: #fff;
+        }
+
+        .math {
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 1.07em;
+        }
+
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            page-break-inside: avoid;
+        }
+
+        .q-meta {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .q-title {
+            font-weight: 600;
+            font-size: 1.02rem;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .badge-correct {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            display: inline-block;
+        }
+
+        .badge-wrong {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+            display: inline-block;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            font-weight: 700;
+            margin-right: 10px;
+            min-width: 22px;
+        }
+
+        .option-correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+            font-weight: 600;
+        }
+
+        .option-wrong {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            border-radius: 6px;
+            font-size: 0.91rem;
+            color: #1e293b;
+        }
+
+        .explanation.visible {
+            display: block;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+                font-size: 10pt;
+            }
+            .sticky-header {
+                position: static;
+                box-shadow: none;
+                border: none;
+                border-bottom: 2px solid #000000;
+                padding: 0 0 10px 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .question-card {
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+                padding: 12px 16px;
+                margin-bottom: 10px;
+            }
+            .explanation {
+                display: block !important;
+                background: #f8fafc;
+                border-left: 3px solid #334155;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="sticky-header">
+        <div>
+            <h1>Compound Quantifiers Mastery Bank (100 Hard Questions)</h1>
+            <p class="subtitle">Strictly based on Chapter 1, Section 1.2 — <em>Mathematics for Natural Sciences</em> (MOSHE, 2019)</p>
+        </div>
+        <div class="controls-bar no-print">
+            <span class="score-pill" id="score-text">Score: 0 / 0 (0%)</span>
+            <button class="btn btn-outline" onclick="resetQuiz()">Reset All</button>
+            <button class="btn" onclick="window.print()">Download / Print PDF</button>
+        </div>
+    </div>
+
+    <div class="filter-bar no-print">
+        <div>
+            <label for="topic-filter"><strong>Filter by Section 1.2 Topic:</strong> </label>
+            <select id="topic-filter" onchange="filterQuestions()">
+                <option value="ALL">All 100 Questions (Full Bank)</option>
+                <option value="Hierarchy & Order">1. Quantifier Order & Implication Hierarchy (Q1–Q25)</option>
+                <option value="Negation">2. Negation of Compound Quantifiers (Q26–Q50)</option>
+                <option value="Domains & Truth">3. Domain Evaluation & Counterexamples (Q51–Q80)</option>
+                <option value="Translation & Connectives">4. Symbolic Translation & Compound Connectives (Q81–Q100)</option>
+            </select>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--muted);">
+            Click any option to reveal the answer and explanation immediately.
+        </div>
+    </div>
+
+    <div id="quiz-root"></div>
+</div>
+
+<script>
+    const questions = [
+        // ==========================================
+        // PART 1: QUANTIFIER ORDER & HIERARCHY (1-25)
+        // ==========================================
+        {
+            cat: "Hierarchy & Order",
+            q: "1. According to the logical hierarchy of two-variable quantifiers in Section 1.2, which statement is ALWAYS logically valid over any non-empty universe?",
+            options: [
+                "(∀x)(∃y)P(x, y) ⇒ (∃y)(∀x)P(x, y)",
+                "(∃y)(∀x)P(x, y) ⇒ (∀x)(∃y)P(x, y)",
+                "(∃x)(∃y)P(x, y) ⇒ (∀x)(∃y)P(x, y)",
+                "(∀x)(∃y)P(x, y) ⇔ (∃y)(∀x)P(x, y)"
+            ],
+            answer: 1,
+            explanation: "Page 19 states the exact logical relation: (∃y)(∀x)P(x, y) ⇒ (∀x)(∃y)P(x, y). If one single y works for all x, then for each x at least one y exists."
+        },
+        {
+            cat: "Hierarchy & Order",
